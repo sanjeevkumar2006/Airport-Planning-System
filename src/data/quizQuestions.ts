@@ -1,0 +1,228 @@
+// ============================================================
+// Quiz Questions Bank
+// ============================================================
+
+import { QuizQuestion } from '../types';
+
+export const quizQuestions: QuizQuestion[] = [
+  // --- STRIPS ---
+  {
+    id: 'strips-1',
+    topic: 'strips',
+    difficulty: 'beginner',
+    question: 'What does STRIPS stand for?',
+    options: [
+      'Stanford Research Institute Problem Solver',
+      'State Transition and Reduction in Planning Systems',
+      'Structured Representation for Intelligent Planning Software',
+      'Sequential Task Resolution through Iterative Problem Solving',
+    ],
+    correctIndex: 0,
+    explanation: 'STRIPS stands for Stanford Research Institute Problem Solver. It was developed at SRI International in 1971 as one of the first automated planning systems.',
+  },
+  {
+    id: 'strips-2',
+    topic: 'strips',
+    difficulty: 'beginner',
+    question: 'Which of the following is NOT a component of a STRIPS action?',
+    options: ['Preconditions', 'Add Effects', 'Heuristic Value', 'Delete Effects'],
+    correctIndex: 2,
+    explanation: 'A STRIPS action is defined by its Preconditions, Add Effects (what becomes true), and Delete Effects (what becomes false). Heuristic values are not part of the STRIPS representation.',
+  },
+  {
+    id: 'strips-3',
+    topic: 'strips',
+    difficulty: 'intermediate',
+    question: 'In STRIPS, what happens when an action\'s preconditions are not satisfied?',
+    options: [
+      'The action is applied with partial effects',
+      'The action cannot be executed',
+      'The preconditions are automatically achieved',
+      'The action cost is doubled',
+    ],
+    correctIndex: 1,
+    explanation: 'An action can only be applied when ALL of its preconditions are satisfied by the current state. If any precondition is missing, the action is not applicable.',
+  },
+  {
+    id: 'strips-4',
+    topic: 'strips',
+    difficulty: 'intermediate',
+    question: 'If the state is {A, B, C} and an action has Add={D} and Delete={B}, what is the resulting state?',
+    options: ['{A, C, D}', '{A, B, C, D}', '{A, D}', '{A, B, C}'],
+    correctIndex: 0,
+    explanation: 'The new state = (old state - Delete) ∪ Add = ({A, B, C} - {B}) ∪ {D} = {A, C, D}.',
+  },
+  {
+    id: 'strips-5',
+    topic: 'strips',
+    difficulty: 'advanced',
+    question: 'What is the STRIPS assumption regarding the frame problem?',
+    options: [
+      'All predicates not in Add or Delete effects remain unchanged',
+      'All predicates must be explicitly listed in every action',
+      'Predicates that are not mentioned are deleted',
+      'The frame problem does not apply to STRIPS',
+    ],
+    correctIndex: 0,
+    explanation: 'STRIPS uses the closed-world assumption and the STRIPS assumption: anything not mentioned in the Add or Delete effects of an action remains unchanged in the resulting state.',
+  },
+
+  // --- Goal-Stack Planning ---
+  {
+    id: 'gs-1',
+    topic: 'goal-stack',
+    difficulty: 'beginner',
+    question: 'Goal-Stack Planning is a type of:',
+    options: [
+      'Forward search planner',
+      'Backward chaining (regression) planner',
+      'Graph-based planner',
+      'Genetic algorithm planner',
+    ],
+    correctIndex: 1,
+    explanation: 'Goal-Stack Planning works backward from the goal. It decomposes goals into subgoals by finding actions that achieve them, then pushes the action\'s preconditions onto the stack.',
+  },
+  {
+    id: 'gs-2',
+    topic: 'goal-stack',
+    difficulty: 'beginner',
+    question: 'In Goal-Stack Planning, what data structure is used to manage goals?',
+    options: ['Queue', 'Stack (LIFO)', 'Priority Queue', 'Binary Tree'],
+    correctIndex: 1,
+    explanation: 'Goal-Stack Planning uses a stack (Last-In, First-Out). Goals are pushed onto the stack and the top goal is always processed first.',
+  },
+  {
+    id: 'gs-3',
+    topic: 'goal-stack',
+    difficulty: 'intermediate',
+    question: 'When a goal on the stack is already satisfied by the current state, what happens?',
+    options: [
+      'An action is selected to re-achieve it',
+      'The goal is popped from the stack',
+      'The planning fails',
+      'All remaining goals are also marked as satisfied',
+    ],
+    correctIndex: 1,
+    explanation: 'If the top goal on the stack is already true in the current state, it is simply popped (removed) since no action is needed to achieve it.',
+  },
+  {
+    id: 'gs-4',
+    topic: 'goal-stack',
+    difficulty: 'advanced',
+    question: 'What is the Sussman anomaly?',
+    options: [
+      'A situation where Goal-Stack Planning fails because subgoals interact and undoing one subgoal\'s achievement is needed to solve another',
+      'A mathematical paradox in search algorithms',
+      'An optimization that makes Goal-Stack Planning faster',
+      'A type of heuristic used in planning',
+    ],
+    correctIndex: 0,
+    explanation: 'The Sussman anomaly demonstrates that Goal-Stack Planning can fail on problems where achieving goals in any order causes one to undo the other. It shows the limitation of a non-interleaving, linear planner.',
+  },
+
+  // --- UCS ---
+  {
+    id: 'ucs-1',
+    topic: 'ucs',
+    difficulty: 'beginner',
+    question: 'Uniform Cost Search expands nodes ordered by:',
+    options: [
+      'Depth in the search tree',
+      'Number of successors',
+      'Cumulative path cost g(n)',
+      'Heuristic estimate h(n)',
+    ],
+    correctIndex: 2,
+    explanation: 'UCS always expands the node with the lowest cumulative path cost g(n) first, using a priority queue ordered by cost.',
+  },
+  {
+    id: 'ucs-2',
+    topic: 'ucs',
+    difficulty: 'beginner',
+    question: 'What data structure does UCS use to manage the frontier?',
+    options: ['Stack', 'FIFO Queue', 'Min-Priority Queue', 'Hash Table'],
+    correctIndex: 2,
+    explanation: 'UCS uses a min-priority queue (min-heap) where the priority is the cumulative cost g(n). This ensures the cheapest node is always expanded first.',
+  },
+  {
+    id: 'ucs-3',
+    topic: 'ucs',
+    difficulty: 'intermediate',
+    question: 'Is Uniform Cost Search guaranteed to find the optimal (least-cost) path?',
+    options: [
+      'Yes, always (if all action costs are non-negative)',
+      'No, it only finds an approximate solution',
+      'Only if heuristics are used',
+      'Only for binary graphs',
+    ],
+    correctIndex: 0,
+    explanation: 'UCS is guaranteed to find the optimal (cheapest) path provided all action costs are non-negative. It is essentially Dijkstra\'s algorithm for search.',
+  },
+  {
+    id: 'ucs-4',
+    topic: 'ucs',
+    difficulty: 'intermediate',
+    question: 'If UCS encounters a state already in the frontier with a higher cost, what should happen?',
+    options: [
+      'Ignore the new path',
+      'Replace the frontier entry with the cheaper path',
+      'Add both entries to the frontier',
+      'Remove the state from the frontier entirely',
+    ],
+    correctIndex: 1,
+    explanation: 'When a cheaper path to an already-known state is found, UCS should update the frontier entry with the lower cost to ensure optimality.',
+  },
+  {
+    id: 'ucs-5',
+    topic: 'ucs',
+    difficulty: 'advanced',
+    question: 'What is the time complexity of UCS when using a binary heap priority queue? (b = branching factor, C* = optimal cost, ε = minimum edge cost)',
+    options: [
+      'O(b^(C*/ε))',
+      'O(b^d) where d = depth',
+      'O(n log n)',
+      'O(V + E)',
+    ],
+    correctIndex: 0,
+    explanation: 'UCS explores all nodes with cost less than or equal to the optimal cost. If costs can be as small as ε, there can be up to O(b^(C*/ε)) nodes to explore.',
+  },
+
+  // --- General ---
+  {
+    id: 'gen-1',
+    topic: 'general',
+    difficulty: 'beginner',
+    question: 'Which algorithm is best for finding the cheapest plan?',
+    options: [
+      'Depth-First Search',
+      'Breadth-First Search',
+      'Uniform Cost Search',
+      'Random Search',
+    ],
+    correctIndex: 2,
+    explanation: 'Uniform Cost Search is optimal for finding the cheapest path because it expands nodes in order of their cumulative cost.',
+  },
+  {
+    id: 'gen-2',
+    topic: 'general',
+    difficulty: 'intermediate',
+    question: 'Which planning approach works backward from the goal?',
+    options: ['Forward STRIPS', 'UCS', 'Goal-Stack Planning', 'Breadth-First Planning'],
+    correctIndex: 2,
+    explanation: 'Goal-Stack Planning works backward — it starts with the goal and finds actions to achieve it, then processes the actions\' preconditions as subgoals.',
+  },
+  {
+    id: 'gen-3',
+    topic: 'general',
+    difficulty: 'advanced',
+    question: 'In an airport planning context, why might UCS produce a different action sequence than forward STRIPS BFS?',
+    options: [
+      'UCS considers action costs, BFS finds the shortest number of actions',
+      'BFS considers costs, UCS finds the shortest path',
+      'They always produce the same result',
+      'UCS uses randomness',
+    ],
+    correctIndex: 0,
+    explanation: 'BFS finds the plan with the fewest actions (shortest). UCS finds the plan with the lowest total cost. These can differ when actions have different costs.',
+  },
+];
